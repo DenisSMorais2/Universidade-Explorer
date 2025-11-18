@@ -1,50 +1,201 @@
-# Welcome to your Expo app 👋
+# 🎓 Universidade Explorer
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile desenvolvido com React Native e Expo Router para explorar cursos universitários, visualizar detalhes e consultar estudantes matriculados.
 
-## Get started
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![React Native](https://img.shields.io/badge/React%20Native-Expo-black.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
 
-1. Install dependencies
+## 📋 Sobre o Projeto
 
-   ```bash
-   npm install
-   ```
+O Universidade Explorer é um aplicativo que facilita o acesso a informações sobre os cursos oferecidos pela universidade. Com uma interface moderna e intuitiva, estudantes e interessados podem explorar detalhes sobre cada curso e conhecer os alunos matriculados.
 
-2. Start the app
+### ✨ Funcionalidades
 
-   ```bash
-   npx expo start
-   ```
+- 📚 Visualizar lista completa de cursos disponíveis
+- 🔍 Explorar detalhes de cada curso (descrição, duração, disciplinas, áreas de atuação)
+- 👥 Consultar estudantes matriculados por curso
+- 📊 Visualizar estatísticas da universidade
+- 🧭 Navegação intuitiva com tabs e stack navigation
+- 🎨 Interface moderna com cores distintas por curso
+- 📱 Modal informativo sobre o aplicativo
 
-In the output, you'll find options to open the app in a
+## 🚀 Tecnologias Utilizadas
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **React Native** - Framework para desenvolvimento mobile
+- **Expo** - Plataforma para desenvolvimento React Native
+- **Expo Router** - Sistema de roteamento baseado em arquivo
+- **TypeScript** - Superset JavaScript com tipagem
+- **Ionicons** - Biblioteca de ícones
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📱 Estrutura do Aplicativo
 
-## Get a fresh project
+### Navegação
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+├── (tabs)                    # Navegação em abas
+│   ├── index.tsx            # Lista de cursos
+│   └── explore.tsx          # Explorar universidade
+├── course/[id].tsx          # Detalhes do curso
+├── students/[courseId].tsx  # Lista de estudantes
+└── modal.tsx                # Informações do app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Cursos Disponíveis
 
-## Learn more
+1. **Engenharia Renovável** 🔧
+   - Duração: 4 anos
+   - Cor: Laranja (#f59e0b)
 
-To learn more about developing your project with Expo, look at the following resources:
+2. **Informática** 💻
+   - Duração: 4 anos
+   - Cor: Azul (#3b82f6)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. **Medicina** 🏥
+   - Duração: 4 anos
+   - Cor: Vermelho (#ef4444)
 
-## Join the community
+4. **Direito** 💼
+   - Duração: 4 anos
+   - Cor: Roxo (#8b5cf6)
 
-Join our community of developers creating universal apps.
+5. **Gestão de Empresas** 📈
+   - Duração: 4 anos
+   - Cor: Ciano (#06b6d4)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+6. **Psicologia** 💗
+   - Duração: 4 anos
+   - Cor: Rosa (#ec4899)
+
+## 🛠️ Instalação e Configuração
+
+### Pré-requisitos
+
+- Node.js (v14 ou superior)
+- npm ou yarn
+- Expo CLI
+- Expo Go (para testar no dispositivo)
+
+### Passo a Passo
+
+1. **Clone o repositório**
+```bash
+git clone https://github.com/seu-usuario/universidade-explorer.git
+cd universidade-explorer
+```
+
+2. **Instale as dependências**
+```bash
+npm install
+# ou
+yarn install
+```
+
+3. **Inicie o projeto**
+```bash
+npx expo start
+```
+
+4. **Execute no dispositivo**
+   - Escaneie o QR code com o aplicativo Expo Go (iOS/Android)
+   - Ou pressione `a` para Android ou `i` para iOS (requer simulador)
+
+## 📂 Estrutura de Arquivos
+
+```
+app/
+├── _layout.tsx              # Layout raiz com Stack Navigator
+├── (tabs)/
+│   ├── _layout.tsx         # Layout das tabs
+│   ├── index.tsx           # Tela inicial - Lista de cursos
+│   └── explore.tsx         # Tela de exploração
+├── course/
+│   └── [id].tsx            # Detalhes dinâmicos do curso
+├── students/
+│   └── [courseId].tsx      # Lista de estudantes por curso
+└── modal.tsx               # Modal de informações
+```
+
+## 🎨 Design e Estilo
+
+### Paleta de Cores
+
+- **Background**: #f1f5f9 (Cinza claro)
+- **Cards**: #ffffff (Branco)
+- **Texto Principal**: #1e293b (Cinza escuro)
+- **Texto Secundário**: #64748b (Cinza médio)
+- **Primária**: #2563eb (Azul)
+
+### Componentes de Interface
+
+- Cards com sombras e bordas arredondadas
+- Ícones coloridos para cada curso
+- Avatar com iniciais dos estudantes
+- Headers coloridos por seção
+- Botões com cores temáticas
+
+## 📊 Dados e Conteúdo
+
+### Estrutura de Dados
+
+Os dados são armazenados localmente no código para fins de demonstração:
+
+- **coursesData**: Informações completas de cada curso
+- **studentsData**: Lista de estudantes por curso
+- **courseColors**: Cores associadas a cada curso
+
+### Dados de Estudantes
+
+Cada curso possui estudantes cadastrados com:
+- Nome completo
+- Semestre atual
+- Email institucional
+- Avatar gerado a partir das iniciais
+
+## 🔧 Funcionalidades Detalhadas
+
+### Tela de Cursos (index.tsx)
+
+- Lista de todos os cursos disponíveis
+- Cards interativos com ícone, nome e duração
+- Navegação para detalhes ao tocar no card
+- Indicador visual com cor lateral
+
+### Detalhes do Curso ([id].tsx)
+
+- Header colorido com ícone do curso
+- Descrição completa do curso
+- Lista de principais disciplinas
+- Áreas de atuação profissional
+- Botão para visualizar estudantes
+
+### Lista de Estudantes ([courseId].tsx)
+
+- Header com contador de estudantes
+- Cards com avatar personalizado
+- Informações de contato
+- Design responsivo
+
+### Tela Explorar (explore.tsx)
+
+- Estatísticas da universidade
+- Links rápidos para recursos
+- Card informativo sobre a instituição
+- Grid responsivo
+
+## 📱 Navegação
+
+### Stack Navigator
+
+Gerencia a navegação entre telas principais:
+- Tabs (Home)
+- Detalhes do Curso
+- Lista de Estudantes
+- Modal de Informações
+
+### Tab Navigator
+
+Duas abas principais:
+- **Cursos**: Lista de cursos disponíveis
+- **Explorar**: Informações e estatísticas
+
